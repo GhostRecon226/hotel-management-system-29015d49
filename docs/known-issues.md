@@ -8,6 +8,16 @@ Blunt list. Nothing here is hidden elsewhere.
 - Concurrency (two clerks booking the last room) is load-tested by `supabase/tests/concurrency/last_room.sh` (NFR-006, 7 Oct 2026): 8 sessions at once. It is not yet proved at hotel-group scale or on the live project.
 - Authenticated screens after the design restyle (Setup, Guests and everything built later) were not visually checked.
 
+## Audit of 1 Jan 2027
+The full audit and the numbered to-do list (TD-001 to TD-100) are in Peter's Claude project. Open items in short, by to-do ref:
+- No platform operator exists yet, so nobody can open `/platform` (TD-017, TD-018, TD-022).
+- The repository is public until the first client is onboarded (TD-003, held). A full history scan for keys comes first.
+- Sentry and UptimeRobot are set up in the week before the first client (TD-012 to TD-014). The outside penetration test is booked for the weeks before the first client (TD-005, TD-035).
+- Tax rates and the fee and discount treatment wait for the accountant (A11, TD-023 to TD-026). Legal pages stay stand-ins until counsel returns the final text (TD-028 to TD-030).
+- Not yet done: a real iPhone and Android test, the dry run, a restore drill, Paystack test mode (TD-046, TD-053 to TD-062).
+- Register gaps: FO-003 (the database does not refuse a check-in that skips the registration tick), FIN-016 (no browser test for closing a cashier shift), SET-002 and DAY-005 (held by decision).
+- Screens not yet in the new look: Setup, Guests, Reservations, Admin subpages, folio detail, Reports detail and the print layouts (TD-068 to TD-074).
+
 ## Phones and tablets (11 Oct 2026)
 - Checked with Chromium at 360, 390, 768 and 1024 pixels wide on a busy demo hotel: every screen, the public site and the main pop-up forms (`e2e/phone-layout.spec.ts`, NFR-008; `e2e/responsive-audit.spec.ts` takes screenshots). **Not yet tried on a real iPhone, a real Android phone or Safari.** Do this before the first pilot hotel.
 - Under 768 pixels every table is a stack of cards. The 7 widest tables are cards under 1280 pixels too. Comparing many days side by side is easier on a wide screen.
@@ -30,8 +40,8 @@ Blunt list. Nothing here is hidden elsewhere.
 ## Scheduling and messaging
 - Rollover pg_cron runs every 5 minutes (288 runs/day). A roll has been run by hand on the local copy and checked (charges, no-shows, stayover tasks, KPIs). A scheduled roll has not been observed on the real project yet.
 - `daily_stats` is only written by rollovers; there is no backfill, so KPIs start empty.
-- **The app's own email is not connected (checked in Vercel, 2 Nov 2026).** Sign-in and password reset emails work, because Supabase sends them through Resend. Booking confirmations, approval alerts, trial and payment emails and the contact form sit in `notification_outbox` as `pending` until `RESEND_API_KEY` and `OUTBOX_FROM_EMAIL` are set in Vercel. `OUTBOX_FROM_EMAIL` must be on a Resend-verified domain.
-- **Outbox schedule built, not switched on (2 Oct 2026).** `GET /api/cron/outbox` sends due messages for all hotels; Vercel Cron calls it every 5 minutes (set in `vite.config.ts`, needs Vercel Pro). It refuses every call until `CRON_SECRET` is set, and emails stay queued until `RESEND_API_KEY` is set. Admin → Messages → Run now still works for one hotel.
+- **The app's own email works on practice (1 Jan 2027).** `RESEND_API_KEY` and `OUTBOX_FROM_EMAIL` are set in Vercel for Production and Preview. A real trial reminder and a contact form message both arrived on practice. It was not tested on live. `OUTBOX_FROM_EMAIL` must be one valid sender, for example `Zikora <hello@zikorahq.com>`, on a Resend-verified domain. A value with quote marks or stray spaces makes Resend refuse it with error 422, and the message stays `pending` for retry. Sign-in and password reset emails go through Supabase and Resend separately.
+- **Outbox schedule built, not switched on (2 Oct 2026).** `GET /api/cron/outbox` sends due messages for all hotels; Vercel Cron calls it every 5 minutes (set in `vite.config.ts`, needs Vercel Pro). It refuses every call until `CRON_SECRET` is set, and until Vercel Pro turns the 5-minute job on, mail goes out only when someone clicks Admin, Messages, Run now, which sends every waiting message for that hotel.
 - SMS and WhatsApp are stubs: messages are marked failed "not set up yet".
 - The notification bell polls every 60 s instead of using realtime.
 
