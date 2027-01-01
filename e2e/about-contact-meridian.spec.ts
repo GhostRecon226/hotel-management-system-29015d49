@@ -37,6 +37,23 @@ test.describe("contact page (Meridian)", () => {
     await expect(page.getByRole("list", { name: "Topics" }).getByRole("listitem")).toHaveCount(3);
   });
 
+  test("[PLT-040] the topic list has six plain options and the guide below has three cards", async ({ page }) => {
+    await page.goto("/contact");
+    const options = await page.getByLabel("What would you like to discuss?").locator("option").allInnerTexts();
+    expect(options).toEqual([
+      "Choose one",
+      "I want to try Zikora at my hotel",
+      "I want a demo or a call",
+      "I have a question about features or pricing",
+      "I have a question about security or my data",
+      "I already use Zikora and need help",
+      "Something else",
+    ]);
+    const cards = page.getByRole("list", { name: "Topics" }).getByRole("listitem");
+    await expect(cards).toHaveCount(3);
+    await expect(cards.nth(1)).toContainText("Tell us what worries you. We will answer in plain words.");
+  });
+
   test("[PLT-032] promises no reply time and links to the trial and FAQ", async ({ page }) => {
     await page.goto("/contact");
     expect(await page.locator("main").innerText()).not.toMatch(/within \d+|24 hours|same day/i);

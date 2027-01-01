@@ -1,5 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight, Clock, Mail, MessageSquareText, Rocket, UserCheck } from "lucide-react";
+import { CONTACT_CARDS, CONTACT_TOPICS } from "@/lib/contact-topics";
 import { ContactCard } from "@/components/public/contact-card";
 import { EnquiryForm, type EnquiryField } from "@/components/public/enquiry-form";
 import { Section } from "@/components/public/public-layout";
@@ -22,16 +23,12 @@ const FIELDS: EnquiryField[] = [
   { name: "hotel", label: "Hotel or company name", required: true, autoComplete: "organization" },
   { name: "role", label: "Role", required: true, autoComplete: "organization-title" },
   { name: "location", label: "City and country", required: true },
-  { name: "topic", label: "What would you like to discuss?", kind: "select", required: true, options: ["Pilot access", "Product question", "Existing account"] },
+  { name: "topic", label: "What would you like to discuss?", kind: "select", required: true, options: [...CONTACT_TOPICS] },
   { name: "message", label: "Message", kind: "textarea", required: true, hint: "What is one part of your hotel operation you would most like to improve?" },
 ];
 
-// No reply time is promised: none is approved.
-const ROUTES: { icon: typeof Rocket; title: string; text: string }[] = [
-  { icon: Rocket, title: "Pilot access", text: "Tell us about your hotel and how many rooms it has. We will explain what is available today." },
-  { icon: MessageSquareText, title: "Product question", text: "Ask how a workflow works, such as check-in, folios, approvals or housekeeping." },
-  { icon: UserCheck, title: "Existing account", text: "Include your hotel name and a short description of the issue, so the team can route it." },
-];
+// The three cards and their icons. The words live in src/lib/contact-topics.ts. No reply time is promised: none is approved.
+const CARD_ICONS = [Rocket, MessageSquareText, UserCheck];
 
 function Contact() {
   useScrollReveal();
@@ -71,13 +68,16 @@ function Contact() {
           <p className="mt-3 text-[15px] text-muted-foreground sm:text-base">Pick the topic in the form that fits. It helps us send your message to the right person.</p>
         </div>
         <ul className="mt-10 grid border-t border-border/70 md:grid-cols-3" aria-label="Topics">
-          {ROUTES.map((r, i) => (
-            <li key={r.title} data-reveal style={{ "--i": i } as React.CSSProperties} className="mer-cell border-b border-border/70 p-6 md:border-r md:last:border-r-0">
-              <span aria-hidden className="mer-icon grid size-10 place-items-center rounded-lg bg-primary-soft text-primary-strong"><r.icon className="size-5" /></span>
-              <h3 className="font-sans mt-4 text-lg font-bold">{r.title}</h3>
-              <p className="mt-1 text-[15px] text-muted-foreground">{r.text}</p>
-            </li>
-          ))}
+          {CONTACT_CARDS.map((r, i) => {
+            const Icon = CARD_ICONS[i] ?? Rocket;
+            return (
+              <li key={r.title} data-reveal style={{ "--i": i } as React.CSSProperties} className="mer-cell border-b border-border/70 p-6 md:border-r md:last:border-r-0">
+                <span aria-hidden className="mer-icon grid size-10 place-items-center rounded-lg bg-primary-soft text-primary-strong"><Icon className="size-5" /></span>
+                <h3 className="font-sans mt-4 text-lg font-bold">{r.title}</h3>
+                <p className="mt-1 text-[15px] text-muted-foreground">{r.text}</p>
+              </li>
+            );
+          })}
         </ul>
         <div data-reveal className="mt-8 text-center">
           <Button asChild variant="outline"><Link to="/how-it-works">See how a stay runs <ArrowRight className="size-4" aria-hidden /></Link></Button>
