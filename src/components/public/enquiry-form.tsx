@@ -7,6 +7,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { useHydrated } from "@/lib/use-hydrated";
 import { SITE_INFO } from "@/lib/site-info";
 import { submitEnquiry } from "@/lib/enquiry.functions";
+import { enquirySubject } from "@/lib/contact-topics";
 
 /*
  * Enquiry form for the public pages. [PLT-019]
@@ -33,12 +34,13 @@ export function EnquiryForm({ fields, subject, submitLabel }: { fields: EnquiryF
     e.preventDefault();
     setState("sending");
     const list = fields.map((f) => ({ label: f.label, value: (values[f.name] ?? "").trim() }));
+    const subjectLine = enquirySubject(subject, values["topic"]); // the chosen topic, so the team can sort the mail
     try {
-      const r = await submitEnquiry({ data: { subject, fields: list, replyTo: values["email"] ?? "", website } });
+      const r = await submitEnquiry({ data: { subject: subjectLine, fields: list, replyTo: values["email"] ?? "", website } });
       if (r.sent) { setState("sent"); return; }
     } catch { /* fall through to the email app */ }
     const body = list.map((f) => `${f.label}: ${f.value || "-"}`).join("\n\n");
-    window.location.href = `mailto:${SITE_INFO["contact email"]}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    window.location.href = `mailto:${SITE_INFO["contact email"]}?subject=${encodeURIComponent(subjectLine)}&body=${encodeURIComponent(body)}`;
     setState("mailto");
   }
 
