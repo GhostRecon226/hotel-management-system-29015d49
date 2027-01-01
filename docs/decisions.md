@@ -46,3 +46,18 @@ Newest changes go at the bottom of each row's notes. Date format is day month ye
 | D3 | Euro Hotel on the live project stays as Peter's demo hotel. | Confirmed 1 Oct 2026 | Keep it active by hand before its trial ends (about 30 Oct 2026). **Superseded 13 Oct 2026:** Peter had the demo hotels and the operator account removed on practice and live (PLT-025). Live now holds 0 hotels. |
 | D4 | A second trusted person with access to Vercel, Supabase, Resend and GitHub; two-step sign-in everywhere. | Confirmed 2 Oct 2026 | |
 | D5 | Vercel Pro and Supabase Pro. | Confirmed 2 Oct 2026 | Resend free tier for the pilot. |
+
+## Decisions of 1 Jan 2027 (from the audit and the to-do list)
+
+The audit of 1 Jan 2027 and the to-do list (refs TD-001 to TD-100) are kept in Peter's Claude project.
+
+| Ref | Decision | State | Note |
+|---|---|---|---|
+| TD-001 | The severity ranking and the wave order of the to-do list. | Confirmed 1 Jan 2027 | |
+| TD-002 | Desktop direction for pilot hotels that fear the internet: cloud with proof now (security pack, outside test, network limits); a Private Hotel plan on request (own database, office network limit, enrolled devices); an installable window later; a local edition held. | Confirmed 1 Jan 2027 | Do not build a local edition before a pilot states it will pay for one (to-do TD-093). |
+| TD-003 | Make the repository private and buy GitHub Pro. | Held by Peter, 1 Jan 2027 | Decide when the first client is ready to onboard. Before go-live, scan the full git history for keys. It is on the go-live checklist (TD-077). |
+| TD-004 | Error and uptime monitoring (Sentry, UptimeRobot) before go-live. | Confirmed 1 Jan 2027 | Set up in the week before the first client is onboarded (TD-012 to TD-014). |
+| TD-005 | Commission an outside penetration test before go-live. | Confirmed 1 Jan 2027 | Scope and quotes now. Book the test for the weeks before the first client. Run it on practice, never live. |
+| TD-006 | Mailbox for hello@zikorahq.com is on Zoho Mail. | Confirmed 1 Jan 2027 | Mail in and out checked. The mail records are in the domain. |
+| TD-009 | Resend stays on the Free plan for the pilots (30 emails an hour, shared). | Confirmed 1 Jan 2027 | Review when a hotel group goes live. |
+| PLT-040 | The contact form offers six plain topics with three guide cards, and the topic becomes the email subject. | Confirmed 1 Jan 2027 | Replaces Pilot access, Product question and Existing account. |
